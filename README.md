@@ -1,6 +1,6 @@
 # RedguardNew
 
-A sourced code recovery and 64-bit Windows port project of _The Elder Scrolls Adventures: Redguard_.
+A source code recovery and 64-bit Windows port project of _The Elder Scrolls Adventures: Redguard_.
 
 The original _The Elder Scrolls Adventures: Redguard_ is Copyright (c) 1998 Bethesda Softworks
 
