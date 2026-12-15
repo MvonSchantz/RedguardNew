@@ -1,0 +1,7 @@
+/.vs
+/RedguardNew.Test/Win32
+/RedguardNew.Test/x64
+/RedguardNew/Win32
+/RedguardNew/x64
+*.bak
+

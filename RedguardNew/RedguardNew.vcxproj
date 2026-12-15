@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="ASanDebug|Win32">
+      <Configuration>ASanDebug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="ASanDebug|x64">
+      <Configuration>ASanDebug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6ba9ecaf-c4c3-4dc2-813f-50b98ad4e80f}</ProjectGuid>
+    <RootNamespace>RedguardNew</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <EnableASAN>true</EnableASAN>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <EnableASAN>true</EnableASAN>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <Import Project="$(ProjectDir)..\..\Emulation\GameInput4Sdk.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|Win32'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|x64'" Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|Win32'">
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|x64'">
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\</IntDir>
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;WIN32_LEAN_AND_MEAN;WINDOWS_HEAP;$(ExtraDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\Emulation\Console;$(ProjectDir)..\..\Emulation\Dos;$(ProjectDir)..\..\Emulation\WatcomDos;$(ProjectDir)..\..\Emulation\Glide2xEmulator;$(ProjectDir)..\..\Emulation\MilesSound;$(ProjectDir)..\..\Emulation\Iso9660;$(ProjectDir)..\..\Emulation\Smacker;$(ProjectDir)..\..\Emulation\KeyboardRawInput;$(ProjectDir)..\..\Emulation\GameInput;$(ProjectDir)..\..\Emulation\GamePort;$(ProjectDir)..\..\Emulation\MCGA;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- The GameInput API the emulation layers are written against is the GameInput 4 SDK
+           library, named here by its path in the SDK, the way the project names the import
+           libraries of the other emulation layers it links. -->
+      <AdditionalDependencies>$(GameInput4SdkLibrary);%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateMapFile>true</GenerateMapFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;WIN32_LEAN_AND_MEAN;WINDOWS_HEAP;$(ExtraDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\Emulation\Console;$(ProjectDir)..\..\Emulation\Dos;$(ProjectDir)..\..\Emulation\WatcomDos;$(ProjectDir)..\..\Emulation\Glide2xEmulator;$(ProjectDir)..\..\Emulation\MilesSound;$(ProjectDir)..\..\Emulation\Iso9660;$(ProjectDir)..\..\Emulation\Smacker;$(ProjectDir)..\..\Emulation\KeyboardRawInput;$(ProjectDir)..\..\Emulation\GameInput;$(ProjectDir)..\..\Emulation\GamePort;$(ProjectDir)..\..\Emulation\MCGA;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <!-- The GameInput API the emulation layers are written against is the GameInput 4 SDK
+           library, named here by its path in the SDK, the way the project names the import
+           libraries of the other emulation layers it links. -->
+      <AdditionalDependencies>$(GameInput4SdkLibrary);%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateMapFile>true</GenerateMapFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;WIN32_LEAN_AND_MEAN;WINDOWS_HEAP;$(ExtraDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\Emulation\Console;$(ProjectDir)..\..\Emulation\Dos;$(ProjectDir)..\..\Emulation\WatcomDos;$(ProjectDir)..\..\Emulation\Glide2xEmulator;$(ProjectDir)..\..\Emulation\MilesSound;$(ProjectDir)..\..\Emulation\Iso9660;$(ProjectDir)..\..\Emulation\Smacker;$(ProjectDir)..\..\Emulation\KeyboardRawInput;$(ProjectDir)..\..\Emulation\GameInput;$(ProjectDir)..\..\Emulation\GamePort;$(ProjectDir)..\..\Emulation\MCGA;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SetChecksum>true</SetChecksum>
+      <!-- The GameInput API the emulation layers are written against is the GameInput 4 SDK
+           library, named here by its path in the SDK, the way the project names the import
+           libraries of the other emulation layers it links. -->
+      <AdditionalDependencies>$(GameInput4SdkLibrary);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;WIN32_LEAN_AND_MEAN;WINDOWS_HEAP;$(ExtraDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\Emulation\Console;$(ProjectDir)..\..\Emulation\Dos;$(ProjectDir)..\..\Emulation\WatcomDos;$(ProjectDir)..\..\Emulation\Glide2xEmulator;$(ProjectDir)..\..\Emulation\MilesSound;$(ProjectDir)..\..\Emulation\Iso9660;$(ProjectDir)..\..\Emulation\Smacker;$(ProjectDir)..\..\Emulation\KeyboardRawInput;$(ProjectDir)..\..\Emulation\GameInput;$(ProjectDir)..\..\Emulation\GamePort;$(ProjectDir)..\..\Emulation\MCGA;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ShowProgress>LinkVerbose</ShowProgress>
+      <!-- The GameInput API the emulation layers are written against is the GameInput 4 SDK
+           library, named here by its path in the SDK, the way the project names the import
+           libraries of the other emulation layers it links. -->
+      <AdditionalDependencies>$(GameInput4SdkLibrary);%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateMapFile>true</GenerateMapFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='ASanDebug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;WIN32_LEAN_AND_MEAN;WINDOWS_HEAP;$(ExtraDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\Emulation\Console;$(ProjectDir)..\..\Emulation\Dos;$(ProjectDir)..\..\Emulation\WatcomDos;$(ProjectDir)..\..\Emulation\Glide2xEmulator;$(ProjectDir)..\..\Emulation\MilesSound;$(ProjectDir)..\..\Emulation\Iso9660;$(ProjectDir)..\..\Emulation\Smacker;$(ProjectDir)..\..\Emulation\KeyboardRawInput;$(ProjectDir)..\..\Emulation\GameInput;$(ProjectDir)..\..\Emulation\GamePort;$(ProjectDir)..\..\Emulation\MCGA;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ShowProgress>LinkVerbose</ShowProgress>
+      <!-- The GameInput API the emulation layers are written against is the GameInput 4 SDK
+           library, named here by its path in the SDK, the way the project names the import
+           libraries of the other emulation layers it links. -->
+      <AdditionalDependencies>$(GameInput4SdkLibrary);%(AdditionalDependencies)</AdditionalDependencies>
+      <GenerateMapFile>true</GenerateMapFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;_CRT_SECURE_NO_WARNINGS;_CRT_NONSTDC_NO_DEPRECATE;WIN32_LEAN_AND_MEAN;WINDOWS_HEAP;$(ExtraDefinitions);%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <AdditionalIncludeDirectories>$(ProjectDir)..\..\Emulation\Console;$(ProjectDir)..\..\Emulation\Dos;$(ProjectDir)..\..\Emulation\WatcomDos;$(ProjectDir)..\..\Emulation\Glide2xEmulator;$(ProjectDir)..\..\Emulation\MilesSound;$(ProjectDir)..\..\Emulation\Iso9660;$(ProjectDir)..\..\Emulation\Smacker;$(ProjectDir)..\..\Emulation\KeyboardRawInput;$(ProjectDir)..\..\Emulation\GameInput;$(ProjectDir)..\..\Emulation\GamePort;$(ProjectDir)..\..\Emulation\MCGA;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <LanguageStandard_C>stdc17</LanguageStandard_C>
+      <OmitFramePointers>true</OmitFramePointers>
+      <FloatingPointModel>Fast</FloatingPointModel>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <SetChecksum>true</SetChecksum>
+      <!-- The GameInput API the emulation layers are written against is the GameInput 4 SDK
+           library, named here by its path in the SDK, the way the project names the import
+           libraries of the other emulation layers it links. -->
+      <AdditionalDependencies>$(GameInput4SdkLibrary);%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="heap_diag.cpp" />
+    <ClCompile Include="3dfx.c" />
+    <ClCompile Include="3dlib.c" />
+    <ClCompile Include="3dobjman.c" />
+    <ClCompile Include="action.c" />
+    <ClCompile Include="aitask.c" />
+    <ClCompile Include="anchor.c" />
+    <ClCompile Include="andyvid.c" />
+    <ClCompile Include="animate.c" />
+    <ClCompile Include="bsfile5.c" />
+    <ClCompile Include="camcol.c" />
+    <ClCompile Include="camera.c" />
+    <ClCompile Include="cameraai.c" />
+    <ClCompile Include="candle.c" />
+    <ClCompile Include="cheats.c" />
+    <ClCompile Include="cmbatcol.c" />
+    <ClCompile Include="codeobj.c" />
+    <ClCompile Include="collide.c" />
+    <ClCompile Include="collide2.c" />
+    <ClCompile Include="combat.c" />
+    <ClCompile Include="combatai.c" />
+    <ClCompile Include="compass.c" />
+    <ClCompile Include="console.c" />
+    <ClCompile Include="control.c" />
+    <ClCompile Include="credits.c" />
+    <ClCompile Include="debug.c" />
+    <ClCompile Include="dialog.c" />
+    <ClCompile Include="disk.c" />
+    <ClCompile Include="draw.c" />
+    <ClCompile Include="effects.c" />
+    <ClCompile Include="err.c" />
+    <ClCompile Include="extra.c" />
+    <ClCompile Include="fileio.c" />
+    <ClCompile Include="findedge.c" />
+    <ClCompile Include="flags.c" />
+    <ClCompile Include="flatobj.c" />
+    <ClCompile Include="fx.c" />
+    <ClCompile Include="fxlights.c" />
+    <ClCompile Include="fxtex.c" />
+    <ClCompile Include="gentask.c" />
+    <ClCompile Include="geometry.c" />
+    <ClCompile Include="grip.c" />
+    <ClCompile Include="gui.c" />
+    <ClCompile Include="heapman.c" />
+    <ClCompile Include="hitask.c" />
+    <ClCompile Include="hooks.c" />
+    <ClCompile Include="idebug.c" />
+    <ClCompile Include="ini.c" />
+    <ClCompile Include="interupt.c" />
+    <ClCompile Include="item.c" />
+    <ClCompile Include="keyboard.c" />
+    <ClCompile Include="library.c" />
+    <ClCompile Include="lightobj.c" />
+    <ClCompile Include="log.c" />
+    <ClCompile Include="logbook.c" />
+    <ClCompile Include="main.c" />
+    <ClCompile Include="map.c" />
+    <ClCompile Include="mapfam.c" />
+    <ClCompile Include="matmath.c" />
+    <ClCompile Include="memory.c" />
+    <ClCompile Include="message.c" />
+    <ClCompile Include="mmfile.c" />
+    <ClCompile Include="mnuinv.c" />
+    <ClCompile Include="mnumain.c" />
+    <ClCompile Include="mouse.c" />
+    <ClCompile Include="mprintf.c" />
+    <ClCompile Include="newvesa.c" />
+    <ClCompile Include="node.c" />
+    <ClCompile Include="nodegen.c" />
+    <ClCompile Include="nodeput.c" />
+    <ClCompile Include="obj_bld.c" />
+    <ClCompile Include="obj_file.c" />
+    <ClCompile Include="obj_fman.c" />
+    <ClCompile Include="obj_hash.c" />
+    <ClCompile Include="obj_list.c" />
+    <ClCompile Include="obj_load.c" />
+    <ClCompile Include="obj_sys.c" />
+    <ClCompile Include="object.c" />
+    <ClCompile Include="obtask.c" />
+    <ClCompile Include="oldtask.c" />
+    <ClCompile Include="parse.c" />
+    <ClCompile Include="particle.c" />
+    <ClCompile Include="physics.c" />
+    <ClCompile Include="pipes.c" />
+    <ClCompile Include="player.c" />
+    <ClCompile Include="pvolist.c" />
+    <ClCompile Include="query.c" />
+    <ClCompile Include="quote.c" />
+    <ClCompile Include="rai.c" />
+    <ClCompile Include="rain.c" />
+    <ClCompile Include="rgport.c" />
+    <ClCompile Include="rope.c" />
+    <ClCompile Include="rtx.c" />
+    <ClCompile Include="savegame.c" />
+    <ClCompile Include="saveobj.c" />
+    <ClCompile Include="screen3d.c" />
+    <ClCompile Include="script.c" />
+    <ClCompile Include="session.c" />
+    <ClCompile Include="shell.c" />
+    <ClCompile Include="showai.c" />
+    <ClCompile Include="sky.c" />
+    <ClCompile Include="smacker.c" />
+    <ClCompile Include="speed.c" />
+    <ClCompile Include="spheres.c" />
+    <ClCompile Include="surface.c" />
+    <ClCompile Include="system.c" />
+    <ClCompile Include="tables.c" />
+    <ClCompile Include="task.c" />
+    <ClCompile Include="transfer.c" />
+    <ClCompile Include="usermark.c" />
+    <ClCompile Include="vector.c" />
+    <ClCompile Include="video.c" />
+    <ClCompile Include="weaponai.c" />
+    <ClCompile Include="world.c" />
+    <ClCompile Include="xngine.c" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="3dfx.h" />
+    <ClInclude Include="3dlib.h" />
+    <ClInclude Include="3dobjman.h" />
+    <ClInclude Include="action.h" />
+    <ClInclude Include="aitask.h" />
+    <ClInclude Include="anchor.h" />
+    <ClInclude Include="andyvid.h" />
+    <ClInclude Include="animate.h" />
+    <ClInclude Include="bsfile5.h" />
+    <ClInclude Include="camcol.h" />
+    <ClInclude Include="camera.h" />
+    <ClInclude Include="cameraai.h" />
+    <ClInclude Include="candle.h" />
+    <ClInclude Include="cheats.h" />
+    <ClInclude Include="cmbatcol.h" />
+    <ClInclude Include="codeobj.h" />
+    <ClInclude Include="collide.h" />
+    <ClInclude Include="collide2.h" />
+    <ClInclude Include="combat.h" />
+    <ClInclude Include="combatai.h" />
+    <ClInclude Include="compass.h" />
+    <ClInclude Include="console.h" />
+    <ClInclude Include="control.h" />
+    <ClInclude Include="credits.h" />
+    <ClInclude Include="debug.h" />
+    <ClInclude Include="dialog.h" />
+    <ClInclude Include="disk.h" />
+    <ClInclude Include="draw.h" />
+    <ClInclude Include="effects.h" />
+    <ClInclude Include="err.h" />
+    <ClInclude Include="extra.h" />
+    <ClInclude Include="fileio.h" />
+    <ClInclude Include="findedge.h" />
+    <ClInclude Include="flags.h" />
+    <ClInclude Include="flatobj.h" />
+    <ClInclude Include="fx.h" />
+    <ClInclude Include="fxlights.h" />
+    <ClInclude Include="fxtex.h" />
+    <ClInclude Include="gentask.h" />
+    <ClInclude Include="geometry.h" />
+    <ClInclude Include="grip.h" />
+    <ClInclude Include="gui.h" />
+    <ClInclude Include="heapman.h" />
+    <ClInclude Include="hitask.h" />
+    <ClInclude Include="hooks.h" />
+    <ClInclude Include="idebug.h" />
+    <ClInclude Include="ini.h" />
+    <ClInclude Include="interupt.h" />
+    <ClInclude Include="item.h" />
+    <ClInclude Include="keyboard.h" />
+    <ClInclude Include="library.h" />
+    <ClInclude Include="lightobj.h" />
+    <ClInclude Include="log.h" />
+    <ClInclude Include="logbook.h" />
+    <ClInclude Include="main.h" />
+    <ClInclude Include="map.h" />
+    <ClInclude Include="mapfam.h" />
+    <ClInclude Include="matmath.h" />
+    <ClInclude Include="memory.h" />
+    <ClInclude Include="message.h" />
+    <ClInclude Include="mmfile.h" />
+    <ClInclude Include="mnuinv.h" />
+    <ClInclude Include="mnumain.h" />
+    <ClInclude Include="mouse.h" />
+    <ClInclude Include="mprintf.h" />
+    <ClInclude Include="newvesa.h" />
+    <ClInclude Include="node.h" />
+    <ClInclude Include="nodegen.h" />
+    <ClInclude Include="nodeput.h" />
+    <ClInclude Include="obj_bld.h" />
+    <ClInclude Include="obj_file.h" />
+    <ClInclude Include="obj_fman.h" />
+    <ClInclude Include="obj_hash.h" />
+    <ClInclude Include="obj_list.h" />
+    <ClInclude Include="obj_load.h" />
+    <ClInclude Include="obj_sys.h" />
+    <ClInclude Include="object.h" />
+    <ClInclude Include="obtask.h" />
+    <ClInclude Include="oldtask.h" />
+    <ClInclude Include="parse.h" />
+    <ClInclude Include="particle.h" />
+    <ClInclude Include="physics.h" />
+    <ClInclude Include="pipes.h" />
+    <ClInclude Include="player.h" />
+    <ClInclude Include="pvolist.h" />
+    <ClInclude Include="query.h" />
+    <ClInclude Include="quote.h" />
+    <ClInclude Include="rai.h" />
+    <ClInclude Include="rain.h" />
+    <ClInclude Include="redguard.h" />
+    <ClInclude Include="rgport.h" />
+    <ClInclude Include="rope.h" />
+    <ClInclude Include="rtx.h" />
+    <ClInclude Include="savegame.h" />
+    <ClInclude Include="saveobj.h" />
+    <ClInclude Include="screen3d.h" />
+    <ClInclude Include="script.h" />
+    <ClInclude Include="session.h" />
+    <ClInclude Include="shell.h" />
+    <ClInclude Include="showai.h" />
+    <ClInclude Include="sky.h" />
+    <ClInclude Include="smacker.h" />
+    <ClInclude Include="speed.h" />
+    <ClInclude Include="spheres.h" />
+    <ClInclude Include="surface.h" />
+    <ClInclude Include="system.h" />
+    <ClInclude Include="tables.h" />
+    <ClInclude Include="task.h" />
+    <ClInclude Include="transfer.h" />
+    <ClInclude Include="usermark.h" />
+    <ClInclude Include="vector.h" />
+    <ClInclude Include="video.h" />
+    <ClInclude Include="weaponai.h" />
+    <ClInclude Include="world.h" />
+    <ClInclude Include="xngine.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\Emulation\Console\Console.vcxproj">
+      <Project>{eee461a7-2c5e-47f0-8d00-d77dd48eb697}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\GamePort\GamePort.vcxproj">
+      <Project>{8a59dece-e88f-4095-8756-369af3d2bfe3}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\Dos\Dos.vcxproj">
+      <Project>{728fc6ba-e478-4b4b-a4c1-4bae95f89acd}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\Glide2xEmulator\Glide2xEmulator.vcxproj">
+      <Project>{31bc6ddf-df98-4a29-9e01-d54624ff4762}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\KeyboardRawInput\KeyboardRawInput.vcxproj">
+      <Project>{b1e7d4b4-c850-4cb0-9921-ee494e983c46}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\Iso9660\Iso9660.vcxproj">
+      <Project>{b96d27b6-76d8-409b-b4bc-421679313927}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\MilesSound\MilesSound.vcxproj">
+      <Project>{8c55eec0-3fb9-4a7e-9a1e-f0d02a23a561}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\Smacker\Smacker.vcxproj">
+      <Project>{a8c85715-f09e-42c7-944f-672ed5213976}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\SoundBlaster\SoundBlaster.vcxproj">
+      <Project>{d9fc68d9-e705-4f7b-8cb0-65c15acc2552}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\WatcomDos\WatcomDos.vcxproj">
+      <Project>{5f2a9c3e-7b41-4d6e-9c0a-1d8e5b7f3a21}</Project>
+    </ProjectReference>
+    <!-- The Glide layer draws through the shared Direct3D 11 display backend, and the
+         backend's debug frame captures write PNG through libpng. A static library does
+         not carry its dependencies, so this project references them. -->
+    <ProjectReference Include="..\..\Emulation\LibPNG\LibPNG.vcxproj">
+      <Project>{11e65196-a9bd-420a-85ea-4017764951eb}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\GameInput\GameInput.vcxproj">
+      <Project>{f711ed9c-7e28-4106-9618-ea5d2c449e2e}</Project>
+    </ProjectReference>
+    <ProjectReference Include="..\..\Emulation\Mouse\Mouse.vcxproj">
+      <Project>{f8b3b7d0-3097-49b9-983d-7c474dea801a}</Project>
+    </ProjectReference>
+    <!-- The DOS screen the game blacks out on the way out is the MCGA controller's palette and
+         border colour register. The layer scans its video memory out through the shared Direct3D
+         11 display backend, which a static library does not carry, so this project references it. -->
+    <ProjectReference Include="..\..\Emulation\MCGA\MCGA.vcxproj">
+      <Project>{bd581d94-32c2-43f5-951a-4204176f82ee}</Project>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
